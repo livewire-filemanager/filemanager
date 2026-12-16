@@ -39,9 +39,9 @@
     "prefer-stable": true,
     "require": {
         "php": "^8.2|^8.3",
-        "illuminate/database": "^10.34|^11.0|^12.0|^13.0",
-        "illuminate/support": "^10.34|^11.0|^12.0|^13.0",
-        "illuminate/view": "^10.34|^11.0|^12.0|^13.0",
+        "illuminate/database": "^12.0|^13.0",
+        "illuminate/support": "^12.0|^13.0",
+        "illuminate/view": "^12.0|^13.0",
         "livewire/livewire": "^3.8.3|^4.3.4",
         "spatie/laravel-medialibrary": "^11.23"
     },
@@ -53,7 +53,7 @@
     },
     "require-dev": {
         "laravel/pint": "^1.16",
-        "orchestra/testbench": "^8.23.2|^9.0|^10.0|^11.0",
+        "orchestra/testbench": "^10.0|^11.0",
         "phpunit/phpunit": "^10.5.20|^11.0|^12.5.12"
     }
 }

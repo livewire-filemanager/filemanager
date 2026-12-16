@@ -32,7 +32,7 @@ Livewire Filemanager is a comprehensive file management package for Laravel appl
 ## Requirements
 
 - **PHP**: 8.2.0 or greater
-- **Laravel**: 10.x, 11.x, or 12.x
+- **Laravel**: 12.x or 13.x
 - **Livewire**: 3.5.4 or greater
 - **Dependencies**:
   - livewire/livewire
