@@ -8,6 +8,10 @@ return [
     'elements' => '{0} geen elementen|[1] 1 element|[2,*] :value elementen',
     'add_a_file' => 'Een bestand toevoegen',
     'max_file_size' => 'Max. bestandsgrootte: :max',
+    'units' => [
+        'kb' => 'KB',
+        'mb' => 'MB',
+    ],
     'search' => 'Zoeken',
     'folder_already_exists' => 'Er bestaat reeds een map met deze naam in de huidige map.',
     'folder_without_title' => 'naamloze map',

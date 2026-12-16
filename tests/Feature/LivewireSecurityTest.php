@@ -121,6 +121,42 @@ class LivewireSecurityTest extends TestCase
             ->assertSee('Max. file size: 100 MB');
     }
 
+    public function test_livewire_component_translates_the_max_file_size_units()
+    {
+        Config::set('livewire-filemanager.api.max_file_size', 102400);
+        Config::set('livewire.temporary_file_upload.rules', ['required', 'file', 'max:102400']);
+
+        app()->setLocale('fr');
+
+        Livewire::actingAs($this->user)
+            ->test(LivewireFilemanagerComponent::class)
+            ->assertSee('Taille max. du fichier : 100 Mo');
+    }
+
+    public function test_livewire_temporary_upload_error_shows_the_max_file_size()
+    {
+        Config::set('livewire-filemanager.api.max_file_size', 102400);
+        Config::set('livewire.temporary_file_upload.rules', null);
+
+        $errors = json_encode(['errors' => ['files.0' => ['The files.0 field must not be greater than 12288 kilobytes.']]]);
+
+        Livewire::actingAs($this->user)
+            ->test(LivewireFilemanagerComponent::class)
+            ->call('_uploadErrored', 'files', $errors, true)
+            ->assertHasErrors(['files'])
+            ->assertSee('The file is too large. The maximum size is 12 MB.')
+            ->assertDontSee('12288 kilobytes');
+    }
+
+    public function test_livewire_temporary_upload_failure_without_errors_keeps_the_generic_message()
+    {
+        Livewire::actingAs($this->user)
+            ->test(LivewireFilemanagerComponent::class)
+            ->call('_uploadErrored', 'files', null, true)
+            ->assertHasErrors(['files'])
+            ->assertDontSee('The file is too large');
+    }
+
     public function test_livewire_component_shows_oversized_file_error_and_clears_files()
     {
         Config::set('livewire-filemanager.api.max_file_size', 1024);

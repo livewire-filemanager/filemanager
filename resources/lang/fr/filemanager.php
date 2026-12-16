@@ -8,6 +8,10 @@ return [
     'elements' => '{0} Aucun élément|[1] 1 élément|[2,*] :value éléments',
     'add_a_file' => 'Ajouter un fichier',
     'max_file_size' => 'Taille max. du fichier : :max',
+    'units' => [
+        'kb' => 'Ko',
+        'mb' => 'Mo',
+    ],
     'search' => 'Rechercher',
     'folder_already_exists' => 'Le dossier existe déjà',
     'folder_without_title' => 'dossier sans titre',

@@ -15,7 +15,9 @@ use LivewireFilemanager\Filemanager\Models\Media;
 
 class LivewireFilemanagerComponent extends Component
 {
-    use WithFileUploads;
+    use WithFileUploads {
+        _uploadErrored as livewireUploadErrored;
+    }
 
     public $currentFolder = null;
 
@@ -72,8 +74,21 @@ class LivewireFilemanagerComponent extends Component
         $kilobytes = $this->maxFileSize();
 
         return $kilobytes >= 1024 && $kilobytes % 1024 === 0
-            ? ($kilobytes / 1024).' MB'
-            : $kilobytes.' KB';
+            ? ($kilobytes / 1024).' '.__('livewire-filemanager::filemanager.units.mb')
+            : $kilobytes.' '.__('livewire-filemanager::filemanager.units.kb');
+    }
+
+    public function _uploadErrored($name, $errorsInJson, $isMultiple)
+    {
+        if (is_null($errorsInJson)) {
+            $this->livewireUploadErrored($name, $errorsInJson, $isMultiple);
+        }
+
+        $this->dispatch('upload:errored', name: $name)->self();
+
+        throw ValidationException::withMessages([
+            $name => __('livewire-filemanager::filemanager.validation.file_too_large', ['max' => $this->maxFileSizeLabel]),
+        ]);
     }
 
     /**
