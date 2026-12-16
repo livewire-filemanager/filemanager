@@ -2,6 +2,7 @@
 
 namespace LivewireFilemanager\Filemanager\Livewire;
 
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use Livewire\Attributes\On;
@@ -111,12 +112,12 @@ class LivewireFilemanagerComponent extends Component
         if ($this->search != '') {
             $this->folders = Folder::whereNotNull('parent_id')
                 ->where('name', 'like', '%'.$this->search.'%')
-                ->withCount(['children', 'media' => fn ($query) => $query->where('collection_name', 'medialibrary')])
+                ->withCount($this->folderCounts())
                 ->get();
             $this->searchedFiles = Media::where('collection_name', 'medialibrary')->where('name', 'like', '%'.$this->search.'%')->get();
         } else {
             $this->folders = $this->currentFolder->fresh()->children()
-                ->withCount(['children', 'media' => fn ($query) => $query->where('collection_name', 'medialibrary')])
+                ->withCount($this->folderCounts())
                 ->get();
             $this->searchedFiles = null;
         }
@@ -430,6 +431,15 @@ class LivewireFilemanagerComponent extends Component
 
     public function render()
     {
+        if ($this->folders instanceof Collection && $this->folders->isNotEmpty() && ! array_key_exists('children_count', $this->folders->first()->getAttributes())) {
+            $this->folders->loadCount($this->folderCounts());
+        }
+
         return view('livewire-filemanager::livewire.livewire-filemanager');
+    }
+
+    private function folderCounts(): array
+    {
+        return ['children', 'media' => fn ($query) => $query->where('collection_name', 'medialibrary')];
     }
 }
