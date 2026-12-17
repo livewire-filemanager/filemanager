@@ -8,6 +8,10 @@ return [
     'elements' => '{0} Niciun element|[1] 1 element|[2,*] :value elemente',
     'add_a_file' => 'Adaugă un fișier',
     'max_file_size' => 'Dimensiune maximă fișier: :max',
+    'units' => [
+        'kb' => 'KB',
+        'mb' => 'MB',
+    ],
     'search' => 'Caută',
     'folder_already_exists' => 'Există deja un folder cu acest nume în folderul curent.',
     'folder_without_title' => 'folder fără titlu',

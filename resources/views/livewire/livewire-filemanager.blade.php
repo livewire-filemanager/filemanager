@@ -4,8 +4,8 @@
     @else
         <div class="w-full" x-data="FilemanagerComponent()"
             x-on:livewire-upload-start="uploading = true"
-            x-on:livewire-upload-finish="uploading = false"
-            x-on:livewire-upload-error="uploading = false"
+            x-on:livewire-upload-finish="uploading = false; $refs.fileInput.value = ''"
+            x-on:livewire-upload-error="uploading = false; $refs.fileInput.value = ''"
             x-on:livewire-upload-progress="progress = $event.detail.progress"
             @dragstart.window="handleDragStart($event)"
             @dragend.window="handleDragEnd($event)">
@@ -19,7 +19,7 @@
                     </h2>
 
                     <div class="flex items-center gap-x-3">
-                        <input type="file" wire:model.live="files" name="files" id="fileInput" multiple style="display: none;">
+                        <input type="file" wire:model.live="files" name="files" id="fileInput" x-ref="fileInput" multiple style="display: none;">
 
                         <button class="border rounded p-1.5 px-2 md:px-4 flex text-sm items-center gap-x-4 bg-zinc-100 dark:border-zinc-600 dark:bg-zinc-700 dark:text-zinc-300" @click="Livewire.dispatch('reset-media', { media_id: null })" onclick="document.getElementById('fileInput').click();">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">

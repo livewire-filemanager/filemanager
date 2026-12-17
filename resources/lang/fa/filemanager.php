@@ -8,6 +8,10 @@ return [
     'elements' => '{0} بدون المان|[1] 1 المان|[2,*] :value المان',
     'add_a_file' => 'افزودن فایل',
     'max_file_size' => 'حداکثر اندازه فایل: :max',
+    'units' => [
+        'kb' => 'کیلوبایت',
+        'mb' => 'مگابایت',
+    ],
     'search' => 'جستجو',
     'folder_already_exists' => 'پوشه با این نام موجود است.',
     'folder_without_title' => 'پوشه بدون عنوان',

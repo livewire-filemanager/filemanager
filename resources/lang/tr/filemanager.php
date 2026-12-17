@@ -8,6 +8,10 @@ return [
     'elements' => '{0} Öğe yok|[1] 1 öğe|[2,*] :value öğe',
     'add_a_file' => 'Dosya ekle',
     'max_file_size' => 'Maks. dosya boyutu: :max',
+    'units' => [
+        'kb' => 'KB',
+        'mb' => 'MB',
+    ],
     'search' => 'Ara',
     'folder_already_exists' => 'Bu isimde bir klasör zaten mevcut klasörde bulunuyor.',
     'folder_without_title' => 'isimsiz klasör',

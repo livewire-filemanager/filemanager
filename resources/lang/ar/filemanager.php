@@ -8,6 +8,10 @@ return [
     'elements' => '{0} لا توجد عناصر|[1] 1 عنصر|[2,*] :value عناصر',
     'add_a_file' => 'اضف ملف',
     'max_file_size' => 'الحد الأقصى لحجم الملف: :max',
+    'units' => [
+        'kb' => 'كيلوبايت',
+        'mb' => 'ميغابايت',
+    ],
     'search' => 'البحث',
     'folder_already_exists' => 'يوجد مجلد بهذا الاسم موجود بالفعل',
     'folder_without_title' => 'مجلد بدون اسم',

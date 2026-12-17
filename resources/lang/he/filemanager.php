@@ -8,6 +8,10 @@ return [
     'elements' => '{0} אין פריטים|[1] 1 פריט|[2,*] :value פריטים',
     'add_a_file' => 'הוספת קובץ',
     'max_file_size' => 'גודל קובץ מרבי: :max',
+    'units' => [
+        'kb' => 'KB',
+        'mb' => 'MB',
+    ],
     'search' => 'חיפוש',
     'folder_already_exists' => 'תיקייה בשם זה כבר קיימת בספרייה הנוכחית',
     'folder_without_title' => 'תיקייה ללא שם',

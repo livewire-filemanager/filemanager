@@ -16,7 +16,9 @@ use LivewireFilemanager\Filemanager\Models\Media;
 
 class LivewireFilemanagerComponent extends Component
 {
-    use WithFileUploads;
+    use WithFileUploads {
+        _uploadErrored as livewireUploadErrored;
+    }
 
     public $currentFolder = null;
 
@@ -73,8 +75,32 @@ class LivewireFilemanagerComponent extends Component
         $kilobytes = $this->maxFileSize();
 
         return $kilobytes >= 1024 && $kilobytes % 1024 === 0
-            ? ($kilobytes / 1024).' MB'
-            : $kilobytes.' KB';
+            ? ($kilobytes / 1024).' '.__('livewire-filemanager::filemanager.units.mb')
+            : $kilobytes.' '.__('livewire-filemanager::filemanager.units.kb');
+    }
+
+    public function _uploadErrored($name, $errorsInJson, $isMultiple)
+    {
+        $this->livewireUploadErrored($name, $this->translateUploadSizeErrors($errorsInJson), $isMultiple);
+    }
+
+    protected function translateUploadSizeErrors(?string $errorsInJson): ?string
+    {
+        $payload = json_decode($errorsInJson ?? '', true);
+        $limit = $this->livewireMaxFileSize();
+
+        if ($limit === null || ! is_array($payload['errors'] ?? null)) {
+            return $errorsInJson;
+        }
+
+        $tooLarge = __('livewire-filemanager::filemanager.validation.file_too_large', ['max' => $this->maxFileSizeLabel]);
+
+        $payload['errors'] = array_map(
+            fn ($messages) => array_map(fn ($message) => str_contains($message, (string) $limit) ? $tooLarge : $message, (array) $messages),
+            $payload['errors'],
+        );
+
+        return json_encode($payload);
     }
 
     /**
@@ -84,14 +110,20 @@ class LivewireFilemanagerComponent extends Component
     protected function maxFileSize(): int
     {
         $maxFileSize = (int) config('livewire-filemanager.api.max_file_size', 10240);
+        $livewireMaxFileSize = $this->livewireMaxFileSize();
 
+        return $livewireMaxFileSize === null ? $maxFileSize : min($maxFileSize, $livewireMaxFileSize);
+    }
+
+    protected function livewireMaxFileSize(): ?int
+    {
         foreach (FileUploadConfiguration::rules() as $rule) {
             if (is_string($rule) && str_starts_with($rule, 'max:')) {
-                $maxFileSize = min($maxFileSize, (int) substr($rule, 4));
+                return (int) substr($rule, 4);
             }
         }
 
-        return $maxFileSize;
+        return null;
     }
 
     public function mount()
