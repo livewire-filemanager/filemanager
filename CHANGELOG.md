@@ -2,11 +2,23 @@
 
 All notable changes to `livewire-filemanager/filemanager` will be documented in this file.
 
-## [Unreleased]
+## [1.3.0] - 2026-12-17
 
 ### Removed
 
-- Drop Laravel 10 and 11 support: `illuminate/*` now requires `^12.0|^13.0`. Every Laravel 10.x and 11.x release is affected by security advisories that are only fixed in 12.69+ and 13.30+ (#106)
+- Drop Laravel 10 and 11 support: `illuminate/*` now requires `^12.0|^13.0`. Every Laravel 10.x and 11.x release is affected by security advisories that are only fixed in Laravel 12 and 13 (#106, #109)
+
+### Fixed
+
+- Keep folder counts when the folder list is rehydrated, so later Livewire requests no longer run two queries per folder (#107)
+- Show the translated `file_too_large` message, with the max size, when Livewire rejects a file above its temporary upload limit. Other temporary upload errors keep Livewire's message (#105, #108)
+- Clear the file input after an upload finishes or fails, so the same file can be picked again (#108)
+
+### Changed
+
+- Size units are translated, with new `units.kb` / `units.mb` keys in all locales (`Ko` / `Mo` in French) (#108)
+
+Contributed by [@cbz1991](https://github.com/cbz1991)
 
 ## [1.2.2] - 2026-10-31
 
