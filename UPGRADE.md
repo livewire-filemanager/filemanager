@@ -1,3 +1,9 @@
+# Upgrade Guide: v1.2 → v1.3.0
+
+Version 1.3.0 drops Laravel 10 and 11 support and requires Laravel 12 or 13. Every Laravel 10.x and 11.x release is affected by security advisories that are only fixed in 12.69+ and 13.30+.
+
+If your application still runs Laravel 10 or 11, stay on `^1.2` until you upgrade Laravel. There are no other breaking changes.
+
 # Upgrade Guide: v0.x → v1.0.0
 
 ## Overview

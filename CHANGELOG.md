@@ -2,6 +2,12 @@
 
 All notable changes to `livewire-filemanager/filemanager` will be documented in this file.
 
+## [Unreleased]
+
+### Removed
+
+- Drop Laravel 10 and 11 support: `illuminate/*` now requires `^12.0|^13.0`. Every Laravel 10.x and 11.x release is affected by security advisories that are only fixed in 12.69+ and 13.30+ (#106)
+
 ## [1.2.2] - 2026-10-31
 
 ### Fixed
